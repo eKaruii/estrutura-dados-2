@@ -1,0 +1,55 @@
+/******************************************************************************
+
+Welcome to GDB Online.
+GDB online is an online compiler and debugger tool for C, C++, Python, Java, PHP, Ruby, Perl,
+C#, OCaml, VB, Swift, Pascal, Fortran, Haskell, Objective-C, Assembly, HTML, CSS, JS, SQLite, Prolog.
+Code, Compile, Run and Debug online from anywhere in world.
+
+*******************************************************************************/
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+
+    typedef struct circunferencia
+    {
+        float raio;
+        float centro [2];
+    } circunferencia;
+    
+    circunferencia *criarCircunferencia(float x, float y, float raio){
+        circunferencia *c= malloc(sizeof(circunferencia));
+        c->centro[0] = x;
+        c->centro[1] = y;
+        c->raio = raio;
+        
+        
+        return c;
+    } 
+    
+    void destruir(circunferencia *c){
+        free(c);
+    }
+    
+    int dentrofora (float a, float b, circunferencia *c){
+        float x = c->centro[0] ;
+        float y = c->centro[1] ;
+        float raio = c->raio;
+        
+        float distancia = sqrt((pow((x-a),2))+(pow((y-b),2)));
+        
+        if (distancia <= raio){
+            printf("dentro");
+            return 1;
+        }
+        else{
+            printf("fora");
+            return 0;
+        }
+    }
+    
+    
+ int main()
+{   
+    
+    return 0;
+}
